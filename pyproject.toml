@@ -1,0 +1,28 @@
+[project]
+name = "jobscan"
+version = "0.1.0"
+description = "Daily job scan and referral kits for a software job search"
+requires-python = ">=3.11"
+dependencies = [
+  "anthropic>=2.20",
+  "pydantic>=2.7",
+  "pyyaml>=6",
+  "requests>=2.31",
+  "openpyxl>=3.1",
+  "python-docx>=1.1",
+  "pypdf>=4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

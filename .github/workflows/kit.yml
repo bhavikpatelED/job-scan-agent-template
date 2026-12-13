@@ -1,0 +1,52 @@
+name: Referral kit
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      keys:
+        description: "Job ids from a digest, separated by spaces (e.g. pinterest:8227344)"
+        required: true
+      issue:
+        description: "Digest issue number to reply on (optional)"
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+
+jobs:
+  kit:
+    # Only the repo owner's "/kit ..." comments run this.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (startsWith(github.event.comment.body, '/kit') && github.event.comment.user.login == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install LibreOffice for PDF export
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libreoffice-writer fonts-crosextra-carlito
+      - run: pip install -e .
+      - name: Build kits
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMENT_BODY: ${{ github.event.comment.body || format('/kit {0}', inputs.keys) }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue }}
+        run: |
+          git config user.name "job-scan-agent"
+          git config user.email "job-scan-agent@users.noreply.github.com"
+          python -m jobscan kit --from-comment "$COMMENT_BODY" ${ISSUE_NUMBER:+--issue "$ISSUE_NUMBER"} > /tmp/kit.md
+          git add kits/ data/tracker.csv
+          git diff --cached --quiet || git commit -m "Referral kits ${ISSUE_NUMBER:+from issue #$ISSUE_NUMBER}"
+          git pull --rebase && git push

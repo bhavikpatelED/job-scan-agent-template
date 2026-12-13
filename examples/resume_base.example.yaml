@@ -1,0 +1,41 @@
+# Your base resume. Claude scores every job against it, and every tailored resume is built from it.
+# Employers, titles, dates and numbers here are never changed by tailoring, so keep them accurate.
+# Copy to config/resume_base.yaml (the setup workflow does it for you) and replace everything below.
+name: Your Full Name
+contact: "you@example.com | 555-555-5555 | linkedin.com/in/your-profile"
+location: City, ST (open to relocation)
+work_authorization: U.S. citizen   # or e.g. "H-1B, needs sponsorship / transfer"
+years_experience: 3.0              # full-time years; Claude compares this to each job's minimum
+
+summary: >-
+  Software Engineer with 3 years of experience building backend services and web applications.
+  Replace this with two or three lines about what you build and the impact it had.
+
+# Category name: comma-separated list. Tailoring may reorder these and add the job's key tools.
+skills:
+  "Languages": "Python, TypeScript, Java, SQL"
+  "Frameworks & Tools": "React, Node.js, Django, Docker, CI/CD"
+  "Cloud & Infra": "AWS (Lambda, S3, DynamoDB), Terraform, Linux"
+  "Databases": "PostgreSQL, Redis"
+
+# Newest first. Keep about 3-8 bullets per role so the resume fits on one page.
+experience:
+  - company: Example Corp
+    location: City, ST
+    title: Software Engineer
+    dates: Jan 2023 - Present
+    bullets:
+      - "Short label: What you built, how, and the measurable result (for example: cut p95 latency by 40%)."
+      - "Another label: Another accomplishment with a real number in it."
+  - company: Previous Company
+    location: City, ST
+    title: Software Engineer Intern
+    dates: May 2022 - Aug 2022
+    bullets:
+      - "Short label: What you did and the result."
+
+education:
+  - school: Example University
+    location: City, ST
+    degree: B.S. Computer Science
+    dates: Aug 2018 - May 2022

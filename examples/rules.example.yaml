@@ -1,0 +1,96 @@
+# Job-search settings: who you are, what roles you want, and how Claude should judge them.
+# Starting template. Copy to config/rules.yaml (the setup workflow does it for you) and edit every section.
+# Your resume goes in config/resume_base.yaml (template: examples/resume_base.example.yaml).
+
+# About you. Used in Claude's instructions, the resume file names and the outreach subject line.
+profile:
+  name: Your Name                    # name on resume files and messages
+  tagline: Software Engineer         # subject line: "<Role> (<Job ID>) – <name>, <tagline>"; "" to leave out
+  needs_sponsorship: ""              # e.g. "H-1B sponsorship" if you need it; "" if you don't
+  alumni_of: ""                      # e.g. "Google" adds a "former Google colleagues there" LinkedIn search
+  kit_extra_rules: []                # extra rules for resume tailoring, e.g. ["Never add healthcare terms."]
+
+# Locations. "priority" roles are listed first in the digest; "other_us" second.
+locations:
+  # Areas you care most about. Each area is a name and the words that identify it in a job's location.
+  # Add, rename or remove areas freely. Roles anywhere else in the US are "other_us".
+  priority:
+    seattle: [seattle, bellevue, redmond, kirkland]
+    new_york: [new york, nyc, brooklyn, jersey city, hoboken]
+  remote_words: [remote, anywhere in the us, "us-remote", "remote - us", "remote, us", "united states (remote)"]
+  include_other_us: true   # false = only priority areas and remote
+  labels:              # optional display names for the priority areas (default: the name, capitalized)
+    new_york: New York City
+
+# Titles. Change these for your field and level. A title must match one "include" pattern and no "exclude" pattern (case-insensitive regex).
+titles:
+  include:
+    - "software (development )?engineer"
+    - "software developer"
+    - "\\bsde\\b"
+    - "full[- ]?stack"
+    - "back[- ]?end engineer"
+    - "front[- ]?end engineer"
+    - "platform engineer"
+    - "cloud engineer"
+    - "infrastructure engineer"
+    - "applications? engineer"
+    - "product engineer"
+    - "member of technical staff"
+  exclude:
+    - "(?<!technical )\\bstaff\\b"
+    - "principal"
+    - "distinguished"
+    - "director"
+    - "\\bmanager\\b"
+    - "\\bhead of\\b"
+    - "\\bvp\\b"
+    - "intern"
+    - "new grad"
+    - "university grad"
+    - "early career"
+    - "junior"
+    - "apprentice"
+    - "^(?!.*\\b(senior|sr)\\b).*\\b(engineer|developer|sde),? (i|1)\\b"   # entry level, but keep Senior SWE I
+    - "\\barchitect\\b"
+    - "contract"
+    - "\\bphd\\b"
+    - "clearance"
+    - "\\bts/sci\\b"
+
+# Pay. Postings usually show base only. Drop a role when the posted base maximum is below this.
+# target_total_* is your total-pay goal; Claude uses it when judging pay and the monthly discovery uses it too.
+pay:
+  min_posted_base_max: 170000
+  target_total_min: 200000
+  target_total_max: 300000
+
+# Hard rules: any of these in a job description removes the role completely. Remove any that don't apply
+# to you (for example the sponsorship and citizenship lines if you are a U.S. citizen).
+hard_blockers:
+  - "Security clearance, TS/SCI, public trust, CJIS / police-records clearance"
+  # If you need visa sponsorship, uncomment these (and set profile.needs_sponsorship above):
+  # - "U.S. citizenship required, or U.S. citizen only"
+  # - "Will not sponsor / no visa sponsorship / must be authorized without sponsorship now or in future"
+  # - "U.S. person required (ITAR) with no license path"
+
+# Flags: mentioned in the digest but do not remove the role.
+flags:
+  - "Export-control license needed for non-U.S. persons"
+  - "Firearms questionnaire"
+  - "Heavy travel (over 25%)"
+  - "Relocation not covered"
+
+# Stretch roles are allowed: show roles where you do not meet every minimum,
+# ranked by how big the gap is. Roles past this many missing years are still shown, but last.
+stretch:
+  max_years_gap_to_show: 3
+
+# Claude settings for scoring and kits.
+llm:
+  model: claude-opus-5-5          # default for everything
+  scoring_model: claude-opus-5-5  # daily job reading; claude-haiku-5-5 is ~30x cheaper
+  kit_model: claude-opus-5-5      # resume tailoring and messages
+  scoring_effort: low
+  kit_effort: high
+  max_jobs_scored_per_run: 120

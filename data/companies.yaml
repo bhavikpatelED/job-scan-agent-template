@@ -1,0 +1,57 @@
+# Companies the daily scan checks.
+#
+# ats: greenhouse | lever | ashby | workday | amazon
+# board: the company's board name on that system (Workday uses tenant/wd/site instead).
+# source: seed (hand-added) or discovered (added by the monthly discovery run from H-1B data).
+# enabled: set to false to stop scanning a company without deleting it.
+#
+# The monthly discovery run adds companies here automatically. Hand edits are kept.
+# If a board name is wrong, the next digest lists it under "Boards that failed".
+
+companies:
+  # Companies from the earlier chats
+  - {name: Amazon, ats: amazon, source: seed, enabled: true}
+  - {name: DoorDash, ats: greenhouse, board: doordashusa, source: seed, enabled: true}
+  - {name: Axon, ats: greenhouse, board: axon, source: seed, enabled: true}
+  - {name: Applied Materials, ats: workday, tenant: amat, wd: wd1, site: External, source: seed, enabled: true}
+
+  # Well-known H-1B sponsors that pay in range and grant stock (RSUs or options)
+  - {name: Stripe, ats: greenhouse, board: stripe, source: seed, enabled: true}
+  - {name: Airbnb, ats: greenhouse, board: airbnb, source: seed, enabled: true}
+  - {name: Databricks, ats: greenhouse, board: databricks, source: seed, enabled: true}
+  - {name: Robinhood, ats: greenhouse, board: robinhood, source: seed, enabled: true}
+  - {name: Coinbase, ats: greenhouse, board: coinbase, source: seed, enabled: true}
+  - {name: Figma, ats: greenhouse, board: figma, source: seed, enabled: true}
+  - {name: Dropbox, ats: greenhouse, board: dropbox, source: seed, enabled: true}
+  - {name: Pinterest, ats: greenhouse, board: pinterest, source: seed, enabled: true}
+  - {name: Lyft, ats: greenhouse, board: lyft, source: seed, enabled: true}
+  - {name: Instacart, ats: greenhouse, board: instacart, source: seed, enabled: true}
+  - {name: Reddit, ats: greenhouse, board: reddit, source: seed, enabled: true}
+  - {name: Discord, ats: greenhouse, board: discord, source: seed, enabled: true}
+  - {name: Cloudflare, ats: greenhouse, board: cloudflare, source: seed, enabled: true}
+  - {name: Datadog, ats: greenhouse, board: datadog, source: seed, enabled: true}
+  - {name: Twilio, ats: greenhouse, board: twilio, source: seed, enabled: true}
+  - {name: GitLab, ats: greenhouse, board: gitlab, source: seed, enabled: true}
+  - {name: Samsara, ats: greenhouse, board: samsara, source: seed, enabled: true}
+  - {name: Affirm, ats: greenhouse, board: affirm, source: seed, enabled: true}
+  - {name: Brex, ats: greenhouse, board: brex, source: seed, enabled: true}
+  - {name: Chime, ats: greenhouse, board: chime, source: seed, enabled: true}
+  - {name: Roblox, ats: greenhouse, board: roblox, source: seed, enabled: true}
+  - {name: Asana, ats: greenhouse, board: asana, source: seed, enabled: true}
+  - {name: Okta, ats: greenhouse, board: okta, source: seed, enabled: true}
+  - {name: MongoDB, ats: greenhouse, board: mongodb, source: seed, enabled: true}
+  - {name: Elastic, ats: greenhouse, board: elastic, source: seed, enabled: true}
+  - {name: Toast, ats: greenhouse, board: toast, source: seed, enabled: true}
+  - {name: Anthropic, ats: greenhouse, board: anthropic, source: seed, enabled: true}
+  - {name: Scale AI, ats: greenhouse, board: scaleai, source: seed, enabled: true}
+  - {name: Gusto, ats: greenhouse, board: gusto, source: seed, enabled: true}
+  - {name: Airtable, ats: greenhouse, board: airtable, source: seed, enabled: true}
+  - {name: Plaid, ats: ashby, board: plaid, source: seed, enabled: true}  # was Lever; Lever board gone
+  - {name: Ramp, ats: ashby, board: ramp, source: seed, enabled: true}
+  - {name: Notion, ats: ashby, board: notion, source: seed, enabled: true}
+  - {name: OpenAI, ats: ashby, board: openai, source: seed, enabled: true}
+  - {name: Vanta, ats: ashby, board: vanta, source: seed, enabled: true}
+  - {name: NVIDIA, ats: workday, tenant: nvidia, wd: wd5, site: NVIDIAExternalCareerSite, source: seed, enabled: true}
+  - {name: Salesforce, ats: workday, tenant: salesforce, wd: wd12, site: External_Career_Site, source: seed, enabled: true}
+  - {name: Adobe, ats: workday, tenant: adobe, wd: wd5, site: external_experienced, source: seed, enabled: true}
+  - {name: Zillow, ats: workday, tenant: zillow, wd: wd5, site: Zillow_Group_External, source: seed, enabled: true}

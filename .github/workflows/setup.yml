@@ -1,0 +1,40 @@
+name: First-time setup (new copy)
+
+# Run this once after you fork or copy the repo. It replaces config/rules.yaml and config/resume_base.yaml
+# with blank templates and clears the previous owner's job history, tracker and kits.
+# It deletes data, so it only runs when you type RESET.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type RESET to replace the config with templates and clear the previous owner's data"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    if: inputs.confirm == 'RESET'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - run: python -m jobscan init --force
+      - name: Save
+        run: |
+          git config user.name "job-scan-agent"
+          git config user.email "job-scan-agent@users.noreply.github.com"
+          git add -A config/ data/ kits/
+          git diff --cached --quiet || git commit -m "First-time setup: template config, empty history"
+          git push
